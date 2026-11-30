@@ -100,5 +100,127 @@ history
 - Process Monitoring
 - User Information
 
+## About This Project
+
+This repository contains my hands-on Linux command practice. I am learning Linux system administration, process monitoring, networking, shell scripting and SSH authentication.
+
+## 1. System Information
+
+```bash
+uname -a
+uptime
+hostname
+```
+
+## 2. Process Management
+
+| Command | Description |
+|---|---|
+| `top` | Monitor running processes |
+| `ps` | Display current terminal processes |
+| `ps -ef` | Display all running processes |
+| `ps -ef \| grep java` | Search Java processes |
+
+## 3. RAM Monitoring
+
+| Command | Description |
+|---|---|
+| `free` | Display memory usage |
+| `free -g` | Display memory in GB |
+| `free -m` | Display memory in MB |
+| `free -h` | Display human-readable memory |
+
+## 4. Disk Management
+
+| Command | Description |
+|---|---|
+| `df` | Display filesystem disk usage |
+| `df -m` | Display disk usage in MB |
+| `df -h` | Display disk usage in human-readable format |
+| `du` | Check directory disk usage |
+| `du -sh *` | Check individual file and folder sizes |
+
+## 5. Network Troubleshooting
+
+```bash
+ping google.com
+curl ifconfig.me
+```
+
+- `ping`: Tests network connectivity.
+- `curl ifconfig.me`: Displays public IP address.
+
+## 6. File Searching
+
+```bash
+locate "*.txt"
+sudo apt install plocate
+sudo updatedb
+```
+
+- `locate`: Searches files using its database.
+- `plocate`: File searching utility.
+- `updatedb`: Updates the file search database.
+
+## 7. Shell Scripting
+
+Create a shell script:
+
+```bash
+vim ajay.sh
+```
+
+Example script:
+
+```bash
+#!/bin/bash
+
+echo "Hello Vikesh"
+echo "Learning Linux and DevOps"
+hostname
+date
+uptime
+```
+
+Give executable permission:
+
+```bash
+chmod +x ajay.sh
+```
+
+Execute script:
+
+```bash
+./ajay.sh
+```
+
+## 8. SSH Key Generation
+
+```bash
+ssh-keygen
+cd /root/.ssh
+ls
+```
+
+SSH key types:
+
+- `id_rsa`: Private key.
+- `id_rsa.pub`: Public key.
+- `known_hosts`: Stores identities of previously contacted SSH servers.
+
+**Security:** Never share your private SSH key.
+
+## 9. Practical Skills Learned
+
+- Linux System Information
+- Process Monitoring
+- RAM Management
+- Disk Space Monitoring
+- Network Troubleshooting
+- File Searching
+- Shell Scripting
+- File Permissions
+- SSH Key Authentication
+
 ## Learning Goal
 My goal is to improve my Linux skills and build practical knowledge for Linux Administration, AWS and DevOps Engineering.
