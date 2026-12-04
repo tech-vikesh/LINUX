@@ -222,5 +222,113 @@ SSH key types:
 - File Permissions
 - SSH Key Authentication
 
+## 1. User Management
+
+| Command | Description |
+|---|---|
+| `su annu` | Switch to another user |
+| `adduser anushka` | Create a new user |
+| `su - anushka` | Switch user with login environment |
+| `passwd anushka` | Change user password |
+| `userdel anushka` | Delete a user |
+
+## 2. Group Management
+
+| Command | Description |
+|---|---|
+| `addgroup devops` | Create a group |
+| `getent group` | Display available groups |
+| `usermod -aG devops anushka` | Add user to DevOps group |
+| `getent group devops` | Check DevOps group membership |
+| `delgroup devops` | Delete a group |
+
+## 3. Password Management
+
+| Command | Description |
+|---|---|
+| `chage -l anushka` | Check password expiry information |
+| `chage -M 90 anushka` | Set maximum password age |
+| `chage -m 7 anushka` | Set minimum password age |
+
+## 4. Important Linux Configuration Files
+
+| File | Purpose |
+|---|---|
+| `/etc/passwd` | User account information |
+| `/etc/shadow` | Password hashes and aging information |
+| `/etc/group` | Group information |
+| `/etc/sudoers` | Sudo permissions configuration |
+
+Commands:
+
+```bash
+cat /etc/passwd
+sudo cat /etc/shadow
+cat /etc/group
+sudo visudo
+```
+
+**Security Note:** Never share password hashes or private system configuration with unauthorized users.
+
+## 5. Nginx Web Server Management
+
+Nginx is a web server used for hosting websites, reverse proxy and load balancing.
+
+### Install Nginx
+
+```bash
+sudo apt update
+sudo apt install nginx -y
+```
+
+### Manage Nginx Service
+
+```bash
+sudo systemctl start nginx
+sudo systemctl status nginx
+sudo systemctl enable nginx
+sudo systemctl stop nginx
+sudo systemctl restart nginx
+```
+
+### Test Nginx
+
+```bash
+curl http://localhost
+```
+
+### Check Port 80
+
+```bash
+ss -tuln | grep :80
+```
+
+## 6. Network Management
+
+| Command | Description |
+|---|---|
+| `ifconfig` | Display network interfaces |
+| `ip addr` | Display IP addresses |
+| `ss -tuln` | Display listening ports |
+
+## 7. Linux History
+
+```bash
+history
+```
+
+Displays previously executed Linux commands.
+
+## 8. Skills Practiced
+
+- User Administration
+- Group Administration
+- Password Management
+- Linux Security
+- Sudo Configuration
+- Nginx Installation
+- Service Management
+- Network Troubleshooting
+
 ## Learning Goal
 My goal is to improve my Linux skills and build practical knowledge for Linux Administration, AWS and DevOps Engineering.
