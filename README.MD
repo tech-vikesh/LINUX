@@ -330,5 +330,129 @@ Displays previously executed Linux commands.
 - Service Management
 - Network Troubleshooting
 
+# Linux Administration – Level 4
+
+This project contains my hands-on Linux practice focused on system monitoring, Nginx log analysis, disk health, process management and kernel troubleshooting.
+
+## 1. Nginx Log Management
+
+| Command | Description |
+|---|---|
+| `cd /var/log/nginx` | Navigate to Nginx log directory |
+| `ls` | List files |
+| `cat error.log` | Display Nginx error log |
+| `grep -i error error.log` | Search error messages |
+| `tail -f error.log` | Monitor logs in real time |
+| `systemctl status nginx` | Check Nginx service status |
+
+## 2. System Performance Monitoring
+
+| Command | Description |
+|---|---|
+| `vmstat` | Monitor virtual memory |
+| `mpstat` | Monitor CPU utilization |
+| `iostat` | Monitor disk input/output |
+| `sar` | Report system activity |
+| `free -h` | Check RAM usage |
+
+Install monitoring tools:
+
+```bash
+sudo apt update
+sudo apt install sysstat -y
+```
+
+## 3. Disk Management
+
+| Command | Description |
+|---|---|
+| `df -h` | Check filesystem disk usage |
+| `lsblk` | Display storage devices and partitions |
+| `du -sh *` | Check file and directory sizes |
+
+## 4. Disk Health Monitoring
+
+Install SMART monitoring tools:
+
+```bash
+sudo apt install smartmontools
+```
+
+Check disk health information:
+
+```bash
+sudo smartctl -a /dev/nvme0n1
+```
+
+Note: Replace the device path with your actual disk.
+
+## 5. Linux Log Management
+
+| Command | Description |
+|---|---|
+| `cat /var/log/syslog` | Display system logs |
+| `grep -i error /var/log/syslog` | Search error messages |
+| `journalctl -p err -b` | Display current boot error-level logs |
+| `dmesg` | Display kernel messages |
+| `dmesg -T` | Display kernel messages with readable timestamps |
+
+## 6. Process Management
+
+| Command | Description |
+|---|---|
+| `ps aux` | Display running processes |
+| `ps aux \| grep nginx` | Search Nginx processes |
+| `pgrep -a nginx` | Find Nginx process IDs and commands |
+| `kill PID` | Send termination signal |
+| `kill -9 PID` | Forcefully terminate process |
+
+**Important:** Prefer graceful termination before using `kill -9`.
+
+## 7. Practical Troubleshooting Commands
+
+```bash
+# Check Nginx status
+sudo systemctl status nginx
+
+# Check Nginx error logs
+sudo tail -20 /var/log/nginx/error.log
+
+# Search for errors
+sudo grep -i error /var/log/nginx/error.log
+
+# Check running processes
+ps aux | grep nginx
+
+# Check CPU usage
+mpstat
+
+# Check memory
+free -h
+
+# Check disk space
+df -h
+
+# Check disk activity
+iostat
+
+# Check listening ports
+ss -tuln
+
+# Check kernel messages
+dmesg -T | tail -20
+```
+
+## 8. Skills Practiced
+
+- Nginx Log Analysis
+- Linux System Monitoring
+- CPU and RAM Monitoring
+- Disk I/O Monitoring
+- Storage Health Monitoring
+- Process Management
+- Kernel Troubleshooting
+- Linux Error Investigation
+
+
 ## Learning Goal
 My goal is to improve my Linux skills and build practical knowledge for Linux Administration, AWS and DevOps Engineering.
